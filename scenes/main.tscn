@@ -1,0 +1,66 @@
+[gd_scene load_steps=7 format=3 uid="uid://bhw4d18i01ad4"]
+
+[ext_resource type="Material" uid="uid://b5exx0kesg8fm" path="res://materials/orange.tres" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_o5qli"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgp6g"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o5qli"]
+sky_material = SubResource("ProceduralSkyMaterial_sgp6g")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_o5qli")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_color = Color(0.28489006, 0.28489006, 0.28489006, 1)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(43.656338, 0, 0, 0, 0.5259799, 0, 0, 0, 90.57376, 0, -0.42078394, 0)
+use_collision = true
+size = Vector3(2.4, 2.6000001, 1.4)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="Terrain" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-3.4969112e-08, 0.8, 0, -0.8, -3.4969112e-08, 0, 0, 0, 0.8, 13.633999, 4.8999996, -4.3)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Terrain"]
+transform = Transform3D(-4.917531e-08, -1.125, 0, 1.125, -4.917531e-08, 0, 0, 0, 1.125, 5.25, -19.417501, 4.125)
+size = Vector3(1, 1, 4.7000003)
+material = ExtResource("1_0wfyh")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Terrain"]
+transform = Transform3D(-4.917531e-08, -1.125, 0, 1.125, -4.917531e-08, 0, 0, 0, 1.125, 3.1250002, -13.555, 4)
+size = Vector3(7.2000003, 1, 9.2)
+material = ExtResource("1_0wfyh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Terrain"]
+transform = Transform3D(-5.4639234e-08, -1.25, 0, 1.25, -5.4639234e-08, 0, 0, 0, 1.25, 1.7890625, -14.5425, 7.5)
+height = 1.3125
+material = ExtResource("1_0wfyh")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Terrain"]
+transform = Transform3D(-5.4639234e-08, -1.25, 0, 1.25, -5.4639234e-08, 0, 0, 0, 1.25, 1.3750005, -11.9175, 3.75)
+material = ExtResource("1_0wfyh")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Terrain"]
+height = 23.835
+material = ExtResource("1_0wfyh")
+
+[node name="ProtoController" parent="." instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.200001, 0.6, -0.89999914)
+can_sprint = true
+can_freefly = true
